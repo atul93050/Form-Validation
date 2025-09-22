@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <style>
+        .HolidayFloridas-form-container {
+            background: url('background.png');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0;
+
+        }
+
+        .HolidayFloridas-form-container .custom-form-h3 {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .custom-form {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .error {
+            font-size: 14px;
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="HolidayFloridas-form-container">
+        <div class="col-xl-6 col-lg-8 col-md-10 col-sm-12 mx-auto ">
+            <h3 class="custom-form-h3 text-center">Find your dream Orlando holiday with HolidayFloridas.</h3>
+            <form action="" class="custom-form row" id="HolidayFloridas-form">
+                <div class="form-group col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12">
+                    <label for="name">Name</label>
+                    <input type="text" class="form-control" id="name">
+                    <div class="error mt-2"></div>
+                </div>
+
+                <div class="form-group col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12">
+                    <label for="email">Email</label>
+                    <input type="email" class="form-control" id="email">
+                    <div class="error mt-2"></div>
+
+                </div>
+
+                <div class="form-group col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12">
+                    <label for="phone">Phone</label>
+                    <input type="text" class="form-control" id="phone">
+                    <div class="error mt-2"></div>
+                </div>
+
+                <div class="form-group col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12">
+                    <label for="departure-date">Preferred Departure Date</label>
+                    <input type="date" class="form-control" id="departure-date">
+                    <div class="error mt-2"></div>
+                </div>
+
+                <div class="form-group col-xl-4 col-lg-4 col-md-6 col-sm-12 col-12">
+                    <label for="adults">Adults</label>
+                    <input type="number" class="form-control" id="adults">
+                    <div class="error mt-2"></div>
+                </div>
+
+                <div class="form-group col-xl-4 col-lg-4 col-md-6 col-sm-12 col-12">
+                    <label for="children">Children (2y–12y)</label>
+                    <input type="number" class="form-control" id="children">
+                    <div class="error mt-2"></div>
+                </div>
+
+                <div class="form-group col-xl-4 col-lg-4 col-md-12 col-sm-12 col-12">
+                    <label for="infants">Infants (Less than 2y)</label>
+                    <input type="number" class="form-control" id="infants">
+                    <div class="error mt-2"></div>
+                </div>
+
+                <div class="form-group col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+                    <label for="message">What else do we need to know?</label>
+                    <textarea class="form-control" id="message"></textarea>
+                    <div class="error mt-2"></div>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" id="submitButton" class="btn btn-primary w-100">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            flatpickr("#departure-date", {
+                dateFormat: "Y-m-d",
+                minDate: "today",
+                allowInput: true
+            });
+
+            const name = document.getElementById('name')
+            const email = document.getElementById('email')
+            const phone = document.getElementById('phone')
+            const message = document.getElementById('message')
+            const form = document.getElementById('HolidayFloridas-form')
+            const adults = document.getElementById('adults');
+            const children = document.getElementById('children')
+            const infants = document.getElementById('infants')
+            const departureDate = document.getElementById('departure-date')
+
+            const nameRegex = /^(?=.{2,50}$)([A-Za-z]{1,20})( [A-Za-z]{1,20}){0,2}$/
+            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+            const phoneRegex = /^[6-9][0-9]{9}$/
+            const messageRegex = /^[a-zA-Z0-9.,!?'"()\-_\s]{10,1000}$/
+            const dateRegex = /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
+
+
+
+            name.addEventListener('input', () => {
+                validateTextField(name, nameRegex, 2, "Name field is required", "Name must be at least 2 characters", "Enter 2–50 letters (1 to 3 words, no special characters, no multiple spaces allowed).")
+            });
+
+            email.addEventListener('input', () => {
+                validateTextField(email, emailRegex, 5, "Email field is required", "Email must be at least 5 characters", "Please enter a valid email format")
+            });
+
+            phone.addEventListener('input', () => {
+                validateTextField(phone, phoneRegex, 10, "Phone field is required", "Phone no. minimum length is 10 digit")
+            })
+
+            message.addEventListener('input', () => {
+                validateTextField(message, messageRegex, 10, "Message field required", "Please enter at least 10 character")
+            })
+
+
+            adults.addEventListener('input', () => {
+                validateNumberField(adults, 1, 10, "Please enter number of adults", "Please enter at least 1 adult or maximum 10 adults")
+            });
+
+            children.addEventListener('input', () => {
+                validateNumberField(children, 0, 10, "Please enter number of Children", "Please enter at least 1 or 10 number of children")
+            })
+            infants.addEventListener('input', () => {
+                validateNumberField(infants, 0, 10, "Please enter number of infants", "Please enter at least 1 or 10 number of infants")
+            })
+            departureDate.addEventListener('input', () => {
+                validateDate(departureDate, dateRegex, "Date field is required", "Please enter a valid date format (DD/MM/YYYY)", "Departure date cannot be in the past")
+            });
+
+            form.addEventListener('submit', (e) => {
+                const validAdults = validateNumberField(adults, 1, 10, "Please enter number of adults.", "Adults must be between 1 and 10.")
+                const validChildren = validateNumberField(children, 0, 10, "Please enter number of children.", "Children must be between 0 and 10.")
+                const validInfants = validateNumberField(infants, 0, 10, "Please enter number of infants.", "Infants must be between 0 and 5.")
+                const validName = validateTextField(name, nameRegex, 2, "Name is required", "Name must be at least 2 characters", "Enter valid name")
+                const validEmail = validateTextField(email, emailRegex, 5, "Email is required", "Email must be at least 5 characters", "Enter valid email")
+                const validPhone = validateTextField(phone, phoneRegex, 10, "Phone is required", "Minimum 10 digits", "Enter valid phone")
+                const validMessage = validateTextField(message, messageRegex, 10, "Message is required", "Minimum 10 characters", "Invalid characters in message")
+                const validDepartureDate = validateDate(departureDate, dateRegex, "Date field is required", "Please enter a valid date format (DD/MM/YYYY)", "Departure date cannot be in the past")
+
+                if (!validName || !validEmail || !validPhone || !validMessage || !validAdults || !validChildren || !validInfants || !validDepartureDate) {
+                    e.preventDefault()
+                }
+            });
+
+        });
+
+
+        function validateNumberField(field, min, max, emptyMsg, rangeMsg) {
+            const value = parseInt(field.value.trim())
+            const error = field.nextElementSibling
+
+            if (isNaN(value)) {
+                field.classList.add('is-invalid')
+                field.classList.remove('is-valid')
+                error.innerText = emptyMsg
+                return false
+            } else if (value < min || value > max) {
+                field.classList.add('is-invalid')
+                field.classList.remove('is-valid')
+                error.innerText = rangeMsg
+                return false
+            } else {
+                field.classList.remove('is-invalid')
+                field.classList.add('is-valid')
+                error.innerText = ""
+                return true
+            }
+        }
+        function validateTextField(field, regex, minLen, emptyMsg, lengthMsg, regexMsg = "Invalid Format") {
+            const value = field.value.trim()
+            const error = field.nextElementSibling
+
+            if (value === '') {
+                field.classList.add('is-invalid')
+                field.classList.remove('is-valid')
+                error.innerText = emptyMsg
+                return false
+            } else if (value.length < minLen) {
+                field.classList.add('is-invalid')
+                field.classList.remove('is-valid')
+                error.innerText = lengthMsg
+                return false
+            } else if (!regex.test(value)) {
+                field.classList.add('is-invalid')
+                field.classList.remove('is-valid')
+                error.innerText = regexMsg
+                return false
+            } else {
+                field.classList.remove('is-invalid')
+                field.classList.add('is-valid')
+                error.innerText = ''
+                return true
+            }
+        }
+    
+
+        function validateDate(field, regex, emptyMsg, regexMsg, dateMsg) {
+            const value = field.value.trim();
+            const dateError = field.nextElementSibling;
+
+            if (value === '') {
+                field.classList.add('is-invalid');
+                field.classList.remove('is-valid');
+                dateError.innerText = emptyMsg;
+                return false;
+            } else if (!regex.test(value)) {
+                field.classList.add('is-invalid');
+                field.classList.remove('is-valid');
+                dateError.innerText = regexMsg;
+                return false;
+            } else {
+                const [day, month, year] = value.split('/').map(Number);
+                const enteredDate = new Date(year, month - 1, day);
+
+                if (
+                    enteredDate.getDate() !== day ||
+                    enteredDate.getMonth() !== month - 1 ||
+                    enteredDate.getFullYear() !== year
+                ) {
+                    field.classList.add('is-invalid');
+                    field.classList.remove('is-valid');
+                    dateError.innerText = "Entered date is invalid";
+                    return false;
+                } else {
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+
+                    if (enteredDate < today) {
+                        field.classList.add('is-invalid');
+                        field.classList.remove('is-valid');
+                        dateError.innerText = dateMsg;
+                        return false;
+                    } else {
+                        field.classList.remove('is-invalid');
+                        field.classList.add('is-valid');
+                        dateError.innerText = "";
+                        return true
+                    }
+                }
+            }
+        }
+
+
+
+    </script>
+
+
+
+</body>
+
+</html>
